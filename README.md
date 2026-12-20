@@ -58,21 +58,21 @@ eyepov closeup.mov --projection rectilinear --separate-iris -o results/independe
 
 Both options use the burst engine. Review `stereo_iris.frames` in the JSON report for matching coverage, tracking gaps and fallback frames.
 
-![Two synchronized reflections show the recording phone and a small rectangle to its left at quarter speed.](docs/media/reflections.webp)
+![Each row pairs an original eye crop on the left with the reconstructed view from that eye on the right. The two views show a phone and a small rectangle.](docs/media/reflections.webp)
 
-*An indoor recording at quarter speed. A dark band crosses the small package to the left of the phone in both views. The writing is too small to read.*
+*Each row pairs an unfiltered camera crop with the reconstructed POV from the same frame at quarter speed. The reconstruction reverses the mirror image, so the small package appears to the left of the phone. Both eyes show a dark band across it. The writing is too small to read.*
 
-![The right eye is registered to the left. The last panel shows an average limited to regions that passed the matching checks.](docs/media/alignment.webp)
+![The top row shows both original eyes. Below it the right reflection is aligned to the left, then averaged only in supported regions.](docs/media/alignment.webp)
 
-*The same frames before final projection. Black masks hide unsupported regions. The last panel shows a diagnostic average. The exported movie keeps both views.*
+*The top row shows the original eye crops. The bottom row shows how the reflections line up before final projection. Black masks hide unsupported regions. The last panel shows a diagnostic average. The exported movie keeps both views.*
 
 In this 365-frame recording, 250 frames supported some two-eye correction. Those matches covered 18% of the central eye area on average. The sharper eye alone preserved slightly more contrast in the band. [Test results and limitations](docs/validation.md#two-eye-results)
 
 ## More recordings
 
-![Two more indoor recordings showing a hand near a phone and a bright rectangle. Labels distinguish two-eye matches from single-eye fallback.](docs/media/indoor.webp)
+![Two more recordings with synchronized original eye crops and reconstructed views. Labels distinguish two-eye matches from single-eye fallback.](docs/media/indoor.webp)
 
-*Two other indoor recordings. The status below the views changes when the matcher loses support.*
+*Two more indoor recordings, with the left eye above the right. The status below the views changes when the matcher loses support.*
 
 ![Three public portrait tests with a tracked eye crop and two projected views, including a blink and a tracking gap.](docs/media/portraits.webp)
 
@@ -88,7 +88,7 @@ In a [six-clip test on public footage](docs/validation.md), automatic detection 
 
 Only process footage you have permission to analyze. The detection image includes the original frame, the video shows eye crops and the report contains filenames. Review outputs before sharing. The application does not upload footage.
 
-Small reflections, saturated highlights, glasses, motion blur and compression limit what survives. Fusion can reduce noise, but sharpening can also amplify artifacts. The animations use selected, processed excerpts from three contributor recordings and six public clips. The original recordings, audio, detection frames and local reports stay out of the repository.
+Small reflections, saturated highlights, glasses, motion blur and compression limit what survives. Fusion can reduce noise, but sharpening can also amplify artifacts. The animations use selected, processed excerpts from three contributor recordings and six public clips. The examples include original eye crops. Full source recordings, audio, face detection frames and local reports stay out of the repository.
 
 ## Development
 
