@@ -30,6 +30,8 @@ If you have a known straight edge, adjust `--offset-left` and `--offset-right` s
 |---|---|
 | `--range 144:216` | Process input frames 144 through 215, zero-based. The end is exclusive. |
 | `--calibration off` | Skip preview search and use the default filter throughout. |
+| [`--separate-iris`](separation.md) | Estimate and subtract the iris background independently in each eye. Burst only, off by default. |
+| [`--stereo-iris`](stereo.md) | Include single-eye subtraction and locally match simultaneous reflections across both eyes. Burst only, off by default. |
 | `--engine classic` | Use the previous dense fusion, Richardson–Lucy, non-local means and two-speed display smoothing. |
 | `--repeat-frames` | Encode four copies at quarter speed for players that require the original 30 fps. The default changes the playback rate and preserves all exposures. |
 | `--scale 2` | Fuse on a denser grid. Default burst uses 1, classic uses 3. New samples do not guarantee more optical resolution. |
@@ -56,7 +58,7 @@ If you have a known straight edge, adjust `--offset-left` and `--offset-right` s
 2. Search a small preview of the upright input inside each raw, radius-normalized eye. Compare both horizontal orientations, size, rotation, position and earlier frames. A selfie preview may already be mirrored and the cornea adds a second reversal. UI overlays, digital zoom, exposure, preview latency and phone motion make this an imperfect reference.
 3. Calibrate up to eight disjoint windows per run, targeting roughly 2.5 seconds each. Estimate orientation and delay on earlier frames. Reserve a later block with a gap covering the largest tested delay. Check the chosen orientation against re-aligned horizontally and vertically flipped controls. Reject inconsistent orientations between eyes. A flat delay curve is recorded as unresolved.
 4. Fit a bounded high-pass or smoothing correction to the reflected screen using luminance correlation. Compare the proposed filter with the raw and default-filtered crops on later samples. Check chroma separately with a bounded gain and relative squared error. A weak color match keeps the gain at one. Only the parameters enter reconstruction. No screen or facial pixels are copied from the preview. Fade between adjoining filter settings over several frames.
-5. Fuse original eye crops using band-pass optical flow, local residuals, source sharpness and time distance. Apply the chosen filter. Reuse the spherical mirror sampling grid across frames and smooth the small projected views with motion compensation. Grade at a working resolution matched to the iris, then resize for display.
+5. Fuse original eye crops using band-pass optical flow, local residuals, source sharpness and time distance. Apply the chosen filter. If requested, estimate the iris background and apply two-eye correction in the tracked crop coordinates. Reuse the spherical mirror sampling grid across frames and smooth the small projected views with motion compensation. Grade at a working resolution matched to the iris, then resize for display.
 6. Encode H.264 and save a JSON report. Each window's `validation_ncc`, `default_ncc` and `corrected_ncc` refer to rectified, native preview samples before display processing.
 
 ## Limits

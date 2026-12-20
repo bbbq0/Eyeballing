@@ -45,6 +45,10 @@ def parse(argv):
                    help="auto selects burst except for legacy deconvolution or --unsmoothed")
     p.add_argument("--calibration", choices=("auto", "off"), default="auto",
                    help="burst only: search for a reflected camera preview and validate a filter per eye")
+    p.add_argument("--stereo-iris", action="store_true",
+                   help="experimental two-eye parallax matching after --separate-iris (implied)")
+    p.add_argument("--separate-iris", action="store_true",
+                   help="experimental diffuse iris subtraction on continuous tracks before projection")
     p.add_argument("--repeat-frames", action="store_true",
                    help="repeat frames for slow motion instead of changing the encoded frame rate")
     p.add_argument("--scale", type=int, choices=[1, 2, 3, 4], help="fusion grid (burst 1, classic 3)")
@@ -93,6 +97,8 @@ def parse(argv):
     p.add_argument("--crf", type=int, default=16, help="H.264 quality (lower = better, default 16)")
     p.add_argument("--workers", type=int, default=0, help="parallel worker threads (default: CPU threads - 2)")
     a = p.parse_args(argv)
+    if a.stereo_iris:
+        a.separate_iris = True
     legacy = a.deconv or a.deconv_kernel or a.unsmoothed
     if a.projection == "rectilinear":
         if a.fov is None:
@@ -105,6 +111,10 @@ def parse(argv):
             p.error("Choose a rectilinear closeup FOV between 0 and 180")
     if a.engine == "auto":
         a.engine = "classic" if legacy else "burst"
+    if a.stereo_iris and a.engine != "burst":
+        p.error("--stereo-iris requires the burst engine")
+    if a.separate_iris and a.engine != "burst":
+        p.error("--separate-iris requires the burst engine")
     if a.engine == "burst" and legacy:
         p.error("--deconv, --deconv-kernel and --unsmoothed require --engine classic")
     if a.contrast is None:
@@ -158,7 +168,7 @@ def detect(rgb, eyes_arg, out_png):
     return found
 
 
-def main(argv=None):
+def main(argv=None, *, stereo_observer=None):
     a = parse(argv)
     tic = time.perf_counter()
     burst = a.engine == "burst"
@@ -250,6 +260,11 @@ def main(argv=None):
             sys.exit("Classic mode needs at least one tracked frame per eye. Try --engine burst.")
         log(f"track  eye {tr.name}: {int(tr.valid.sum())}/{n} usable frames, iris radius {tr.r_ref:.1f} px")
 
+    if a.separate_iris:
+        from .separation import check_closure
+        veto = check_closure(tracks)
+        log(f"iris   bilateral brightness check rejected {len(veto)} more frames")
+
     tracked = time.perf_counter()
     cv2.setNumThreads(1)
     # 3. enhance, re-project, grade, write -------------------------------------------------------------------
@@ -284,6 +299,13 @@ def main(argv=None):
     for eye, model in calibration.items():
         log(f"screen eye {eye}: {model['status']}")
     del previews
+    layers = {}
+    if a.separate_iris:
+        from .separation import IrisLayers
+        for e in enh:
+            layers[e.tr.name] = IrisLayers(e, float(fps))
+            blocks = layers[e.tr.name].report
+            log(f"iris   eye {e.tr.name}: subtraction in {sum(b['applied'] for b in blocks)}/{len(blocks)} blocks")
     calibrated = time.perf_counter()
     deconv = Deconvolver(a.deconv_kernel, a.deconv_iter, a.scale) if (a.deconv or a.deconv_kernel) else None
     graders = [Grader(a.saturation, a.contrast, a.detail, gamma=.70 if burst else .9) for _ in order]
@@ -302,19 +324,55 @@ def main(argv=None):
     speed_note = f"{a.speed:g}x speed" if a.speed != 1 else ""
     pend = [dict() for _ in order]          # t -> (raw view, alpha, core, thumb, note, closed, stats)
 
-    # Stage 1 (worker pool, several frames ahead): enhance + re-project one eye of one frame.
-    def heavy(k, t):
-        e, off = enh[k], offsets[k]
+    # Stage 1. Match simultaneous crops before projection or display reversal.
+    if a.stereo_iris:
+        from .stereo import separate_pair
+        stereo_records = [None]*n
+        canonical = sorted((0, 1), key=lambda k: enh[k].tr.name)
+
+    def prepare(k, t):
+        e = enh[k]
         tr = e.tr
         hr, used, tref = e.frame(t)
         if deconv is not None and tr.valid[t]:
             hr = deconv(hr)
+        observed = hr
+        if a.separate_iris and tr.valid[t]:
+            hr = layers[tr.name].apply(hr, t, e.r*e.S)
+        return observed, hr, used, tref
+
+    def project(k, t, hr, used, tref):
+        e, off = enh[k], offsets[k]
+        tr = e.tr
         view, alpha, core = proj.render(hr, e.S, e.Rh, e.r, tr.center[tref], off)
         closed = not tr.valid[t]
         pend[k][t] = (view, alpha, core, thumb(e.native(tref) * 255, TS),
                       "" if closed else f"{used} frames fused" + (", smoothed" if a.smooth else ""), closed,
                       None if closed else measure(view, alpha, core))
         return view
+
+    def heavy(k, t):
+        return project(k, t, *prepare(k, t)[1:])
+
+    def heavy_pair(t):
+        parts = [prepare(k, t) for k in canonical]
+        raw, mono = ([p[j] for p in parts] for j in (0, 1))
+        radii = [enh[k].r*enh[k].S for k in canonical]
+        result = mono
+        debug = {} if stereo_observer is not None else None
+        if not all(e.tr.valid[t] for e in enh):
+            stats = dict(applied=False, reason="tracking gap")
+        elif min(e.r for e in enh) < 25:
+            stats = dict(applied=False, reason="iris too small")
+        else:
+            result, stats = separate_pair(raw, mono, radii, debug)
+        stereo_records[t] = dict(frame=start+t, **stats)
+        if stereo_observer is not None:
+            stereo_observer(start+t, raw, mono, result, radii, stats, debug)
+        views = [None, None]
+        for j, k in enumerate(canonical):
+            views[k] = project(k, t, result[j], *parts[j][2:])
+        return views
 
     def finish_view(v, closed):
         if work != D:
@@ -387,7 +445,8 @@ def main(argv=None):
     def submit_heavy_upto(limit):
         nonlocal next_heavy
         while next_heavy < min(limit, n):
-            heavy_jobs[next_heavy] = [pool.submit(heavy, k, next_heavy) for k in (0, 1)]
+            heavy_jobs[next_heavy] = (pool.submit(heavy_pair, next_heavy) if a.stereo_iris else
+                                      [pool.submit(heavy, k, next_heavy) for k in (0, 1)])
             next_heavy += 1
 
     def drain(block_until):
@@ -401,8 +460,9 @@ def main(argv=None):
     submit_heavy_upto(ahead)
     for t in range(n):
         # Stage 2 (in order, cheap): collect frame t, feed the smoothers, update the grading statistics.
-        for k, f in enumerate(heavy_jobs.pop(t)):
-            view = f.result()
+        jobs = heavy_jobs.pop(t)
+        views = jobs.result() if a.stereo_iris else [job.result() for job in jobs]
+        for k, view in enumerate(views):
             if smoothers[k] is not None:
                 e = enh[k]
                 smoothers[k].store(t, view, bool(e.tr.valid[t]), int(e.seg[t]))
@@ -432,6 +492,13 @@ def main(argv=None):
                   screen=calibration, options=options, panel_order=[tracks[k].name for k in order],
                   seconds=dict(track=tracked-tic, calibration=calibrated-tracked,
                                render=now-calibrated, total=now-tic))
+    if a.stereo_iris:
+        report["stereo_iris"] = dict(order=[enh[k].tr.name for k in canonical], frames=stereo_records)
+    if a.separate_iris:
+        report["iris_closure_veto"] = [start+t for t in veto]
+        report["iris_separation"] = {
+            name: [dict(block, start=block["start"]+start, stop=block["stop"]+start)
+                   for block in model.report] for name, model in layers.items()}
     with open(stem + ".json", "w", encoding="utf-8") as f:
         json.dump(report, f, indent=2, allow_nan=False)
     log(f"done   {out_path}  ({wr.count} frames, {time.perf_counter() - tic:.0f} s)")

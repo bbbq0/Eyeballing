@@ -32,4 +32,34 @@ The indoor selfie exposed a false positive during development. The original dete
 * **Outdoor close-up.** Repeating the test with `--range 108:180` after the eyes opened produced 72 and 62 usable frames, with radii of 88.6 and 85.0 pixels. Both screen matches were ambiguous.
 * **Vertical selfie.** Processing all 288 frames without `--range` yielded 188 and 240 usable frames. Neither eye accepted calibration in any of its five windows.
 
-The results show why eye size, focus and timing matter. There are no ground-truth gaze, preview or scene labels. These counts measure tracking coverage only. A bright reflection or an accepted frame does not verify a particular object or marking. No third-party media is distributed here.
+The results show why eye size, focus and timing matter. There are no ground-truth gaze, preview or scene labels. These counts measure tracking coverage only. A bright reflection or an accepted frame does not verify a particular object or marking.
+
+## Two-eye results
+
+The [optional matching step](stereo.md) runs after each eye has been processed separately. Both eyes must be tracked and have a native reference radius of at least 25 pixels. These results use the same inputs as the table above with `--stereo-iris`. The outdoor run uses the open-eye segment. The single-eye stage includes an extra closure check that can reduce the usable frame count.
+
+| Clip | Total frames | Both tracked | Frames with a match | Mean matched area on those frames |
+|---|---:|---:|---:|---:|
+| Outdoor close-up | 72 | 62 | 62 | 21.1% |
+| Vertical portrait | 72 | 65 | 64 | 21.8% |
+| Studio portrait | 72 | 19 | 9 | 12.5% |
+| Lake selfie | 72 | 43 | 0 | Small irises |
+| Vertical selfie | 72 | 12 | 0 | Small irises |
+| Indoor phone and package | 365 | 348 | 250 | 18.1% |
+
+The last row is the contributor recording in the [two-eye demonstration](../README.md#optional-iris-separation). It used a 130° rectilinear projection and center offsets of `0,-0.21` and `0,-0.13` for the left and right views. A separate check used 64 later phone-preview samples at 48 times with the earlier pose, orientation and delay fixed. Mean luminance correlation with the preview rose from 0.737 with independent processing to 0.746 with two-eye correction. One eye improved while the other declined slightly. These samples are correlated in time. They measure agreement with the preview, which cannot establish what was printed on the package.
+
+The package spanned about 11 to 16 source pixels in width. A broad dark band was visible independently in both eyes across six selected nearby frame pairs before blending. The band was chosen after inspecting the crops. The stereo adjustment slightly reduced its contrast. Compare the independent views before interpreting a shared feature, since the two corrected views contain information from each other.
+
+## Animation credits
+
+The [README](../README.md) uses short, silent WebP loops. The public examples combine tracked crops, reconstructed views and processing diagnostics from videos made available under the [Pexels license](https://www.pexels.com/license/). The creators provided the source footage. The reconstructions and analysis are by this project.
+
+| Loop | Footage in playback order |
+|---|---|
+| [Iris subtraction](media/iris.webp) | [Brown eye](https://www.pexels.com/video/close-up-video-of-a-human-brown-eye-flickering-32198166/) by Emirhan Emiroğlu, [blue eye](https://www.pexels.com/video/a-woman-with-blue-eyes-13770948/) by Mizuno K, [blue-gray eye](https://www.pexels.com/video/close-up-video-of-blue-eye-opening-and-closing-36079579/) by Florian Delée |
+| [Portrait tests](media/portraits.webp) | [Outdoor close-up](https://www.pexels.com/video/close-up-video-of-a-woman-smiling-8055351/) by Hanna Pad, [vertical portrait](https://www.pexels.com/video/a-woman-looking-at-the-camera-and-smiling-8724212/) by Tima Miroshnichenko, [studio portrait](https://www.pexels.com/video/young-woman-smiling-looking-at-camera-5337114/) by Andy Barbour |
+| [Synchronized reflections](media/reflections.webp) and [alignment](media/alignment.webp) | Same contributor recording, frames 240 through 268. The first loop enlarges the center of each projected view. The second uses the independent estimates and a masked linear-light average. |
+| [Other indoor tests](media/indoor.webp) | Two additional contributor recordings with a 115° projection, centered crops and the optional matcher enabled. |
+
+For the single-eye macro tests the initial eye positions were supplied manually. Both projected views have the same display gain within each clip. The portrait tests used automatic detection. During tracking gaps the eye thumbnail can come from a nearby usable exposure. The animations use lossy compression, so use original pixel arrays for measurements.

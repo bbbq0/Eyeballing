@@ -2,9 +2,11 @@
 
 Eyeballing turns a close-up video into synchronized, full-color views of the reflections in both eyes. It runs locally on a CPU using OpenCV, NumPy and PyAV. The output estimates the scene reflected by the cornea. It cannot tell where someone was looking or verify fine print.
 
-![A synthetic chart reconstructed from two moving spherical mirrors. Both views recover an orange circle to the left of a green rectangle.](docs/synthetic.png)
+![Three eye crops with the original projection and the reflection after single-eye iris subtraction. Bright rectangular features survive while some radial texture remains.](docs/media/iris.webp)
 
-*The example uses a synthetic color chart. The small panels show the recorded mirror images. The large panels show the rectilinear reconstruction at quarter speed.*
+*Three public macro videos, played at eight frames per second. Watch the bright rectangles in the brown eye and the remaining iris fibers in the blue eye. [Footage credits](docs/validation.md#animation-credits)*
+
+[Quick start](#quick-start) · [Two-eye matching](#optional-iris-separation) · [More recordings](#more-recordings) · [Processing guide](docs/guide.md)
 
 ## Quick start
 
@@ -24,7 +26,7 @@ python3 -m venv .venv
 .venv/bin/python -m examples.synthetic
 ```
 
-Open `results/auto/synthetic_eyepov.mp4`. The demo generates a 24-frame input with known eye centers. It exercises motion compensation, projection, color rendering and video encoding. The separate [tests](tests) check phone calibration, tracking gaps and geometry.
+Open `results/auto/synthetic_eyepov.mp4` and compare it with the [expected synthetic result](docs/synthetic.png). The demo generates a 24-frame input with known eye centers. It exercises motion compensation, projection, color rendering and video encoding. The separate [tests](tests) check phone calibration, tracking gaps and geometry.
 
 ## Process a recording
 
@@ -40,6 +42,42 @@ eyepov closeup.mov --range 0:120 --projection rectilinear
 
 Use the default fisheye projection for a wider view, or `--projection rectilinear` to straighten lines near the center. For real-time playback, add `--speed 1`. See the [processing guide](docs/guide.md) for the camera model, filter settings and other options.
 
+## Optional iris separation
+
+A stationary reflection can disappear into a background estimate because it stays in the same place as the iris. With two clear eyes, `--stereo-iris` looks for the same shapes from slightly different angles. It accounts for parallax by aligning small regions individually. Both switches below are experimental and off by default.
+
+```sh
+eyepov closeup.mov --projection rectilinear --stereo-iris -o results/stereo.mp4
+eyepov closeup.mov --projection rectilinear --separate-iris -o results/independent.mp4
+```
+
+| Option | What it does |
+|---|---|
+| [`--separate-iris`](docs/separation.md) | Estimates shading and iris texture independently for each eye before projection. |
+| [`--stereo-iris`](docs/stereo.md) | Includes that step and uses matching areas from the other eye to adjust each view. Uncertain regions keep the independent estimate. |
+
+Both options use the burst engine. Review `stereo_iris.frames` in the JSON report for matching coverage, tracking gaps and fallback frames.
+
+![Two synchronized reflections show the recording phone and a small rectangle to its left at quarter speed.](docs/media/reflections.webp)
+
+*An indoor recording at quarter speed. A dark band crosses the small package to the left of the phone in both views. The writing is too small to read.*
+
+![The right eye is registered to the left. The last panel shows an average limited to regions that passed the matching checks.](docs/media/alignment.webp)
+
+*The same frames before final projection. Black masks hide unsupported regions. The last panel shows a diagnostic average. The exported movie keeps both views.*
+
+In this 365-frame recording, 250 frames supported some two-eye correction. Those matches covered 18% of the central eye area on average. The sharper eye alone preserved slightly more contrast in the band. [Test results and limitations](docs/validation.md#two-eye-results)
+
+## More recordings
+
+![Two more indoor recordings showing a hand near a phone and a bright rectangle. Labels distinguish two-eye matches from single-eye fallback.](docs/media/indoor.webp)
+
+*Two other indoor recordings. The status below the views changes when the matcher loses support.*
+
+![Three public portrait tests with a tracked eye crop and two projected views, including a blink and a tracking gap.](docs/media/portraits.webp)
+
+*Public footage at quarter speed. The outdoor close-up retains a bright horizontal feature. The portrait and studio clips show how a blink can interrupt tracking. [Footage credits](docs/validation.md#animation-credits)*
+
 ## What the phone screen contributes
 
 A reflected camera preview can act as a calibration target. Eyeballing searches for a small, delayed copy of the video, tests both horizontal orientations and checks candidate filters on later frames. It estimates sharpening and color gain separately. Weak matches retain the default filter. The reconstructed scene uses only pixels from the eye crops.
@@ -50,7 +88,7 @@ In a [six-clip test on public footage](docs/validation.md), automatic detection 
 
 Only process footage you have permission to analyze. The detection image includes the original frame, the video shows eye crops and the report contains filenames. Review outputs before sharing. The application does not upload footage.
 
-Small reflections, saturated highlights, glasses, motion blur and compression limit what survives. Fusion can reduce noise, but sharpening can also amplify artifacts. The project includes no personal recordings or object-identification dataset.
+Small reflections, saturated highlights, glasses, motion blur and compression limit what survives. Fusion can reduce noise, but sharpening can also amplify artifacts. The animations use selected, processed excerpts from three contributor recordings and six public clips. The original recordings, audio, detection frames and local reports stay out of the repository.
 
 ## Development
 
