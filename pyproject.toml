@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "eyeballing"
+description = "Reconstruct synchronized, full-color corneal reflections from close-up video"
+readme = "README.md"
+requires-python = ">=3.10"
+dynamic = ["version", "dependencies"]
+
+[project.scripts]
+eyepov = "eyepov.cli:run"
+
+[tool.setuptools]
+packages = ["eyepov"]
+
+[tool.setuptools.dynamic]
+version = {attr = "eyepov.__version__"}
+dependencies = {file = ["requirements.txt"]}
+
+[tool.setuptools.package-data]
+eyepov = ["data/cornea_kernel.npz"]

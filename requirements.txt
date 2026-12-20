@@ -1,0 +1,4 @@
+numpy>=1.26
+# the contrib build: OpenCV 5 ships the Haar eye detector only there
+opencv-contrib-python-headless>=4.9
+av>=12
