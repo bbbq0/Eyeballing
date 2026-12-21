@@ -6,7 +6,8 @@ the mirror center does not also move the target out of the middle of the frame.
 """
 import numpy as np
 
-RATIO = 7.8 / 5.8
+R_CORNEA, R_LIMBUS = 7.8, 5.8
+RATIO = R_CORNEA / R_LIMBUS
 
 
 def basis(offset):

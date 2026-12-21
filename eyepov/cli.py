@@ -21,7 +21,7 @@ from .deconv import Deconvolver
 from .enhance import Enhancer
 from .grade import Grader, measure
 from .layout import compose, compose_closeup, compose_rect, thumb, text
-from .project import Projector
+from .project import Projector, full_iris_fov
 from .smooth import Smoother, Stabilizer
 from .track import EyeTrack
 from .videoio import Writer, frames, probe
@@ -53,7 +53,11 @@ def parse(argv):
                    help="repeat frames for slow motion instead of changing the encoded frame rate")
     p.add_argument("--scale", type=int, choices=[1, 2, 3, 4], help="fusion grid (burst 1, classic 3)")
     p.add_argument("--window", type=int, default=6, help="fusion radius on each side of every frame (default 6)")
-    p.add_argument("--shape", choices=("rect", "circle"), default="rect",
+    p.add_argument("--outer-iris", action="store_true",
+                   help="check the outer iris boundary before tracking, retaining uncertain initial fits")
+    p.add_argument("--full-iris", action="store_true",
+                   help="fit the entire tracked iris in a circular fisheye, including off-center reflections")
+    p.add_argument("--shape", choices=("rect", "circle"), default=None,
                    help="rect (default): full rectangular wide view, including the warped outer band past the cornea; "
                         "circle: only the cornea, as a disc")
     p.add_argument("--projection", choices=("fisheye", "rectilinear"), default="fisheye",
@@ -97,6 +101,16 @@ def parse(argv):
     p.add_argument("--crf", type=int, default=16, help="H.264 quality (lower = better, default 16)")
     p.add_argument("--workers", type=int, default=0, help="parallel worker threads (default: CPU threads - 2)")
     a = p.parse_args(argv)
+    if a.full_iris:
+        if a.projection != "fisheye" or a.shape == "rect" or a.fov is not None or a.reach is not None:
+            p.error("--full-iris sets the circular fisheye view. Omit --shape rect, --projection rectilinear, --fov and --reach")
+        a.shape, a.reach = "circle", 1.
+        try:
+            a.fov = full_iris_fov(a.offset_left, a.offset_right)
+        except ValueError as exc:
+            p.error(str(exc))
+    elif a.shape is None:
+        a.shape = "rect"
     if a.stereo_iris:
         a.separate_iris = True
     legacy = a.deconv or a.deconv_kernel or a.unsmoothed
@@ -137,7 +151,7 @@ def log(*a):
     print(*a, flush=True)
 
 
-def detect(rgb, eyes_arg, out_png):
+def detect(rgb, eyes_arg, out_png, outer_report=None):
     g = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
     H, W = g.shape
     if eyes_arg:
@@ -158,6 +172,10 @@ def detect(rgb, eyes_arg, out_png):
         half = [0.75 * max(w, h) for x, y, w, h in boxes]
     found = [iris.locate_iris(g, x, y, h) for (x, y), h in zip(pts, half)]
     found.sort(key=lambda e: e[0])
+    if outer_report is not None:
+        from .outer import refine_video_pair
+        found, decisions = refine_video_pair(rgb, found)
+        outer_report[:] = decisions
     if not eyes_arg and not iris.plausible_pair(found):
         sys.exit("Inconsistent iris sizes or spacing. Try a different --range or pass --eyes X1,Y1,X2,Y2.")
     vis = rgb.copy()
@@ -210,9 +228,10 @@ def main(argv=None, *, stereo_observer=None):
     if first is None:
         sys.exit("No video frames in the requested range")
     skipped = 0
+    outer_report = [] if a.outer_iris else None
     while True:
         try:
-            found = detect(first[1], a.eyes, stem + "_detect.jpg")
+            found = detect(first[1], a.eyes, stem + "_detect.jpg", outer_report)
             break
         except SystemExit:
             if a.eyes or skipped >= round(float(fps)):
@@ -492,6 +511,8 @@ def main(argv=None, *, stereo_observer=None):
                   screen=calibration, options=options, panel_order=[tracks[k].name for k in order],
                   seconds=dict(track=tracked-tic, calibration=calibrated-tracked,
                                render=now-calibrated, total=now-tic))
+    if outer_report is not None:
+        report["outer_iris"] = dict(zip(("A", "B"), outer_report))
     if a.stereo_iris:
         report["stereo_iris"] = dict(order=[enh[k].tr.name for k in canonical], frames=stereo_records)
     if a.separate_iris:

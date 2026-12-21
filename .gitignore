@@ -26,13 +26,17 @@
 /tests/*
 !/tests/test_auto.py
 !/tests/test_perspective.py
+!/tests/test_coverage.py
+!/tests/test_outer.py
 !/tests/test_video.py
 !/tests/test_separation.py
 !/tests/test_stereo.py
 /examples/*
 !/examples/synthetic.py
+!/examples/outer_iris.py
 /docs/*
 !/docs/guide.md
+!/docs/outer-iris.md
 !/docs/validation.md
 !/docs/synthetic.png
 !/docs/separation.md
@@ -44,3 +48,9 @@
 !/docs/media/iris.webp
 !/docs/media/alignment.webp
 !/docs/media/portraits.webp
+!/docs/media/sample-13.jpg
+!/docs/media/castle.jpg
+!/docs/media/camera.jpg
+!/docs/media/tomb.jpg
+!/docs/media/chapel.jpg
+!/docs/media/steel.jpg

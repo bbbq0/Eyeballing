@@ -11,12 +11,68 @@ is flatter and only partly mirror-like), so with reach > 1 the outer band is an 
 """
 from functools import lru_cache
 
-from .perspective import plane_to_eye
-
-import numpy as np
 import cv2
+import numpy as np
 
-R_CORNEA, R_LIMBUS = 7.8, 5.8
+from .perspective import R_CORNEA, R_LIMBUS, RATIO, eye_to_plane, plane_to_eye
+
+
+def full_iris_fov(*offsets):
+    """Angular diameter of the smallest centered fisheye containing each iris.
+
+    The most distant rim point is one iris radius plus the center offset.
+    Invert the mirror half-angle mapping, allowing for the fisheye angle cap.
+    """
+    extent = 1. + np.max([np.hypot(*o) for o in offsets], initial=0.)
+    if not 1. <= extent <= RATIO * np.sin(np.deg2rad(88.)):
+        raise ValueError("The entire iris cannot fit this mirror model at the given offset")
+    return float(4. * np.rad2deg(np.arcsin(extent / RATIO)))
+
+
+def _sample_frame(frame, center, radius, x, y, reach):
+    """Read directly from a full source frame without manufacturing missing edges."""
+    mx = (center[0] + radius*x).astype(np.float32)
+    my = (center[1] + radius*y).astype(np.float32)
+    h, w = frame.shape[:2]
+    valid = ((mx >= 0) & (mx <= w-1) & (my >= 0) & (my <= h-1)
+             & (x*x + y*y <= reach*reach))
+    view = cv2.remap(frame, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT)
+    view[~valid] = 0
+    return view, valid
+
+
+def project_region(frame, center, radius, mask, size=(640, 480), margin=.2, mirrored=False):
+    """Aim a rectilinear view at a source mask, fitting the whole marked region.
+
+    Supply a full-frame, 2D mask and iris circle in source pixels. Size is
+    (width, height). Margin expands the fitted extent on each axis. Returns
+    the unmirrored view and a boolean mask of pixels supported by the source.
+    """
+    w, h = size
+    if mask.shape != frame.shape[:2] or min(w, h) < 2 or not np.isfinite(margin) or margin < 0:
+        raise ValueError("Expected a frame-sized mask, valid output size and nonnegative margin")
+    if not np.isfinite(radius) or radius <= 0 or not np.isfinite(center).all():
+        raise ValueError("Expected a finite iris center and positive radius")
+    y, x = np.nonzero(mask)
+    if not len(x):
+        raise ValueError("The target mask is empty")
+    xy = (np.column_stack((x, y)) - center) / radius
+    if np.any(np.sum(xy**2, axis=1) > 1.):
+        raise ValueError("Target extends outside the supplied iris")
+    aim = .5 * (xy.min(axis=0) + xy.max(axis=0))
+    # Keep the virtual axis in the forward hemisphere even for rim targets.
+    aim *= .94 / max(.94, np.linalg.norm(aim))
+    uv = eye_to_plane(xy-aim, -aim)
+    if not np.isfinite(uv).all():
+        raise ValueError("Region spans the perspective horizon. Use the full iris view")
+    # Fit in angular coordinates. Flattening the source bounding box first
+    # can push corners of a peripheral target outside the output.
+    half = .5 * (np.array([w, h]) - 1)
+    step = max(np.max(np.abs(uv) / half), 1. / (radius * min(half))) * (1. + margin)
+    j, i = np.indices((h, w))
+    plane = np.stack([i-half[0] if mirrored else half[0]-i, j-half[1]], axis=-1)
+    xy = plane_to_eye(plane*step, -aim) + aim
+    return _sample_frame(frame, center, radius, xy[..., 0], xy[..., 1], 1.)
 
 
 class Projector:
@@ -42,17 +98,30 @@ class Projector:
         ph = np.arctan2(py, px)
         # The camera basis cancels in (direction - camera_ray) projected
         # onto the two tangent axes. Only the bisector's half angle remains.
-        r = (R_CORNEA / R_LIMBUS)*np.sin(th*.5)
+        r = RATIO*np.sin(th*.5)
         self.x = (1 if mirrored else -1)*r*np.cos(ph)
         self.y = r*np.sin(ph)
 
-    @lru_cache(maxsize=6)
-    def _maps(self, scale, half, r_limbus, offset):
+    def _coordinates(self, offset):
         if self.projection == "rectilinear":
             raw = plane_to_eye(self.plane, offset)
-            x, y = raw[..., 0], raw[..., 1]
-        else:
-            x, y = self.x+offset[0], self.y+offset[1]
+            return raw[..., 0], raw[..., 1]
+        return self.x+offset[0], self.y+offset[1]
+
+    def render_frame(self, frame, center, radius, offset=(0., 0.)):
+        """Project a still directly from its original pixels and return (view, valid)."""
+        if not np.isfinite(radius) or radius <= 0 or not np.isfinite(center).all():
+            raise ValueError("Expected a finite iris center and positive radius")
+        x, y = self._coordinates(offset)
+        view, valid = _sample_frame(frame, center, radius, x, y, self.reach)
+        if self.shape == "circle":
+            valid &= self.frame_alpha > 0
+            view[~valid] = 0
+        return view, valid
+
+    @lru_cache(maxsize=6)
+    def _maps(self, scale, half, r_limbus, offset):
+        x, y = self._coordinates(offset)
         mx = ((x*r_limbus+half)*scale-.5).astype(np.float32)
         my = ((y*r_limbus+half)*scale-.5).astype(np.float32)
         m1, m2 = cv2.convertMaps(mx, my, cv2.CV_16SC2)

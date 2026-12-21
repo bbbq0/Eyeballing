@@ -28,6 +28,19 @@ class VideoTests(unittest.TestCase):
         x = np.full((64, 64, 3), .5, np.float32)
         np.testing.assert_allclose(deconvolve(x), x, atol=1e-5)
 
+    def test_full_iris_export(self):
+        work = Path("results/tests")
+        work.mkdir(parents=True, exist_ok=True)
+        with TemporaryDirectory(dir=work) as temp:
+            source, target = Path(temp)/"source.mp4", Path(temp)/"full.mp4"
+            make_input(source, count=5)
+            main([str(source), "-o", str(target), "--full-iris", "--eyes", CENTERS,
+                  "--offset-right", "0,-0.12", "--workers", "2", "--calibration", "off"])
+            report = json.loads(target.with_suffix(".json").read_text(encoding="utf-8"))
+            self.assertEqual(report["options"]["shape"], "circle")
+            self.assertGreater(report["options"]["fov"], 192.)
+            self.assertEqual(len(list(frames(str(target)))), 5)
+
     def test_rectilinear_export(self):
         work = Path("results/tests")
         work.mkdir(parents=True, exist_ok=True)

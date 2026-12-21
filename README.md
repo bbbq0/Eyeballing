@@ -2,6 +2,20 @@
 
 Eyeballing turns a close-up video into synchronized, full-color views of the reflections in both eyes. It runs locally on a CPU using OpenCV, NumPy and PyAV. The output estimates the scene reflected by the cornea. It cannot tell where someone was looking or verify fine print.
 
+## Keeping a reflection at the edge
+
+In **sample 13**, the first circle follows the dark pupil. That cuts through the white studio reflector. Fitting the outer iris brings the entire bright patch into view.
+
+![The source eye with orange and mint circles, then two 170-degree views. The white reflector is clipped on the left in the first projection and visible in full in the second.](docs/media/sample-13.jpg)
+
+Both projections use the same photograph, field of view and brightness adjustment. Starting from a 345 px radius, the still-image detector estimated 628 px from one visible arc. The share of the white patch inside the frame rose from **63% to 100%**. The video option requires evidence on both sides of the iris.
+
+[Reproduce sample 13](docs/outer-iris.md#sample-13) · [More examples](docs/outer-iris.md#other-reflections) · [Results on 64 examples](docs/outer-iris.md#what-the-tests-showed)
+
+*Adapted from [Self portrait in eye](https://commons.wikimedia.org/wiki/File:Self_portrait_in_eye.jpg) by Unununium272. Annotated and reprojected under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
+
+## Video preview
+
 ![Three eye crops with the original projection and the reflection after single-eye iris subtraction. Bright rectangular features survive while some radial texture remains.](docs/media/iris.webp)
 
 *Three public macro videos, played at eight frames per second. Watch the bright rectangles in the brown eye and the remaining iris fibers in the blue eye. [Footage credits](docs/validation.md#animation-credits)*
@@ -41,6 +55,12 @@ eyepov closeup.mov --range 0:120 --projection rectilinear
 3. Review the silent MP4 and the JSON report in `results/auto/`. Check the valid frame counts and the `screen` section before interpreting a result. Remove `--range` to process the whole video.
 
 Use the default fisheye projection for a wider view, or `--projection rectilinear` to straighten lines near the center. For real-time playback, add `--speed 1`. See the [processing guide](docs/guide.md) for the camera model, filter settings and other options.
+
+If a reflection disappears at the edge, `--full-iris` fits the tracked iris in a circular view. If the detection circle follows the pupil, add `--outer-iris` to [check the boundary before tracking](docs/guide.md#optional-outer-iris-check). Both options are off by default.
+
+```sh
+eyepov closeup.mov --outer-iris --full-iris -o results/overview.mp4
+```
 
 ## Optional iris separation
 

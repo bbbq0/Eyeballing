@@ -42,6 +42,7 @@ If you have a known straight edge, adjust `--offset-left` and `--offset-right` s
 | `--sharpen 0 --denoise 0` | Disable positive sharpening and spatial denoising. Disable calibration as well to prevent an adaptive smoothing choice. |
 | `--median 0.5` | Blend in the nearest-three median in burst mode, up to seven samples in classic mode. |
 | `--contrast 0.65 --detail 0.4 --saturation 1.2` | Regional contrast, fine contrast and relative saturation for display. A saturation of 0 displays grayscale. |
+| `--full-iris` | Fit the tracked iris into a circular fisheye view. Leave `--fov`, `--reach`, `--shape rect` and `--projection rectilinear` unset. |
 | `--shape circle` | Limit the visible field to a 140° disc. The default rectangular 200° view includes approximate edges beyond the cornea. |
 | `--fov 160 --reach 1.2` | Horizontal field of view in degrees and maximum sampling radius in iris radii. |
 | `--eyes X1,Y1,X2,Y2` | Supply pupil centers in upright source pixels if automatic location fails. |
@@ -66,3 +67,53 @@ If you have a known straight edge, adjust `--offset-left` and `--offset-right` s
 The model uses a 7.8 mm spherical cornea and a 5.8 mm limbus radius. The iris may be tilted or partly occluded. Past the limbus, the stretched edges can contain eyelid, sclera and lashes. Bright lamps may clip. Stabilization, sharpening and color correction can accentuate iris texture and compression artifacts. Do not treat new-looking texture as verified lettering or recovered markings.
 
 The automatic detector assumes an upright preview of roughly the recorded aspect ratio near the center of the eye. A rear camera, other screen content, a very small iris, fast movement, a different crop, a blink or weak evidence can leave the default filter active. The player rate and lag search use the average frame rate of the source. Strongly variable frame rates may have timing error.
+
+## Keeping peripheral reflections
+
+A narrow projection can exclude an object that remains visible in the camera image. Check the original detection circles first. The radius runs to the outer iris boundary where the iris meets the white of the eye. The smaller black pupil is an unreliable scale reference.
+
+```sh
+eyepov closeup.mov --full-iris -o overview.mp4
+```
+
+This optional view uses a common field of view for both eyes. The spherical mirror model maps one iris radius to about 96° from the center, so a centered disc spans about 192°. With offsets, the field expands to include the more distant rim. Offsets over roughly 0.34 iris radii put part of that rim beyond the model. The video softens the outer edge. Missing source pixels, occlusions and incorrect tracking still limit what can be shown.
+
+For a single photograph, supply a center and radius in the original frame. Both functions below return a view and a boolean validity mask. The output reverses the reflection by default. Set `mirrored=True` for a source already reversed.
+
+```python
+from eyepov.project import Projector, full_iris_fov, project_region
+
+def inspect_reflection(frame, center, radius, target_mask):
+    overview = Projector(full_iris_fov(), size=960, reach=1.0)
+    full, valid = overview.render_frame(frame, center, radius)
+    detail, supported = project_region(frame, center, radius, target_mask)
+    return full, valid, detail, supported
+```
+
+Use a 2D mask the size of the input frame. Mark the object in the original camera coordinates. The close-up rotates a virtual pinhole camera toward the region and fits all its marked points with a margin. If the region extends outside the iris or crosses the perspective horizon, inspect the overview and the input circle. A wider projection preserves visible information. It cannot recover clipped highlights or see through lids and lashes.
+
+## Optional outer iris check
+
+```sh
+eyepov closeup.mov --outer-iris --full-iris -o overview.mp4
+```
+
+Use `--outer-iris` when the initial detection appears to follow a dark pupil inside a much larger iris. It runs an additional boundary search on the first acquired frame, before the program allocates tracking crops. The search considers the brightening from the colored iris into the surrounding white of the eye. It requires evidence on both sides, a substantial radius change, agreement with the local tracker and room for the new tracking template. The JSON report lists each initial circle, candidate, and decision under `outer_iris`. The flag is independent of `--full-iris`, which controls framing.
+
+Reflections, shadows and eyelids can resemble an iris edge. Check the detection JPG even after a successful fit. The new check uses the existing eye locations and scale estimates. An incorrect starting location can still prevent recovery.
+
+For a single close-up, the Python API also supports a partial rim when a long arc is visible but the opposite side is outside the source frame.
+
+```python
+from eyepov.outer import fit_outer_iris
+from eyepov.project import Projector, full_iris_fov
+
+def inspect_boundary(rgb, rough_center, rough_radius):
+    fit = fit_outer_iris(rgb, *rough_center, rough_radius)
+    x, y, radius = fit.circle
+    projector = Projector(full_iris_fov(), size=960, reach=1.0)
+    image, valid = projector.render_frame(rgb, (x, y), radius)
+    return image, valid, fit
+```
+
+Supply an RGB uint8 image with coordinates in native pixels. A status of `bilateral` means two sides of one iris support the fit. A status of `partial` means the opposite boundary is inferred and requires inspection. A status of `kept` means the input circle was retained. Set `allow_partial=False` to reject one-sided evidence. The video path always rejects partial fits.

@@ -2,6 +2,8 @@
 
 [Quick start](../README.md) · [Processing guide](guide.md)
 
+See the [outer iris comparison](outer-iris.md#what-the-tests-showed) for boundary checks on 95 eyes, the separate rules used at video startup and the [sample 13 reproduction](outer-iris.md#sample-13).
+
 ## Tests without external footage
 
 Run `python -m unittest discover -s tests -v` from a checkout after installation. The suite checks the two projection models, eye tracking gaps, preview orientation and delay, chroma correction, invalid automatic eye pairs, kernel loading and an end-to-end H.264 round trip. The codec test checks that an asymmetric color chart appears in the correct orientation in both panels.
