@@ -14,6 +14,16 @@ Both projections use the same photograph, field of view and brightness adjustmen
 
 *Adapted from [Self portrait in eye](https://commons.wikimedia.org/wiki/File:Self_portrait_in_eye.jpg) by Unununium272. Annotated and reprojected under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).*
 
+## Reading a reflection in a still photograph
+
+In **sample 12A**, a camera lens overlaps the pupil. The color filter reduces the brown iris, but also darkens the writing on the lower rim. Straightening that rim and increasing local contrast makes the numbers easier to read.
+
+![Three views of the reflected lens and four strips of the same inscription. The last strip shows the lower rim with local contrast enhanced.](docs/media/iris-lens.jpg)
+
+[Reproduce the lens comparison](docs/iris-color.md#sample-12a) · [Studio reflector](docs/iris-color.md#sample-13a) · [23-frame video check](docs/iris-color.md#when-multiple-frames-are-available)
+
+*Adapted from [High-Resolution Iris Picture](https://commons.wikimedia.org/wiki/File:High-Resolution_Iris_Picture.jpg) by jakemaheu. Cropped, reprojected, filtered, straightened and labeled under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).*
+
 ## Video preview
 
 ![Three eye crops with the original projection and the reflection after single-eye iris subtraction. Bright rectangular features survive while some radial texture remains.](docs/media/iris.webp)

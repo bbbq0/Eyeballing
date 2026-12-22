@@ -30,13 +30,16 @@
 !/tests/test_outer.py
 !/tests/test_video.py
 !/tests/test_separation.py
+!/tests/test_iris_color.py
 !/tests/test_stereo.py
 /examples/*
 !/examples/synthetic.py
 !/examples/outer_iris.py
+!/examples/iris_color.py
 /docs/*
 !/docs/guide.md
 !/docs/outer-iris.md
+!/docs/iris-color.md
 !/docs/validation.md
 !/docs/synthetic.png
 !/docs/separation.md
@@ -54,3 +57,6 @@
 !/docs/media/tomb.jpg
 !/docs/media/chapel.jpg
 !/docs/media/steel.jpg
+!/docs/media/iris-lens.jpg
+!/docs/media/iris-portrait.jpg
+!/docs/media/iris-motion.jpg
