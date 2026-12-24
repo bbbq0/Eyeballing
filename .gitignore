@@ -60,3 +60,9 @@
 !/docs/media/iris-lens.jpg
 !/docs/media/iris-portrait.jpg
 !/docs/media/iris-motion.jpg
+!/docs/media/intro.webp
+!/docs/intro/
+/docs/intro/*
+!/docs/intro/Transcript.md
+!/docs/intro/Credits.md
+!/docs/intro/Eyeballing.srt
