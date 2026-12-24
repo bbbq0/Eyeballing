@@ -1,8 +1,8 @@
 # Eyeballing · Narration
 
-[iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v1/Eyeballing-iPhone.mp4) · [Vertical](https://github.com/bbbq0/Eyeballing/releases/download/intro-v1/Eyeballing-Vertical.mp4) · [Credits](Credits.md)
+[iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-iPhone.mp4) · [Vertical](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-Vertical.mp4) · [Credits](Credits.md)
 
-The headings give the start of each chapter. Italics describe the film examples on screen.
+The headings give each chapter’s start time. Italics describe the closing shots after the narration ends.
 
 ## 00:00   The studio umbrella
 
@@ -68,22 +68,18 @@ Here, a chapel spire almost touches an eyelash.
 
 And in the park, we're looking right back at the photographer.
 
-## 02:10   The Ring
+## 02:10   A hand beside the phone
+
+*On screen, the full selfie and both reconstructions show the same moment. A hand appears beside the phone.*
+
+## 02:15   The Ring
 
 *On screen, two bright patches flank the pupil. No camera is clearly visible.*
 
-## 02:13.75   Psycho
+## 02:18   The Fellowship of the Ring
 
-*The glint moves as the camera pulls back from the eye. The sequence plays in slow motion.*
+*On screen, a cluster of tiny bulbs gives Galadriel her starlight.*
 
-## 02:17.5   The Fellowship of the Ring
+## 02:21.5   The filmmaker in the eye
 
-*Small points of light cluster in Galadriel’s eye.*
-
-Eyeballing shows what the eye reflects.
-
-## 02:21.25   The filmmaker in the eye
-
-*An enlarged reflection in an owl’s eye shows filmmaker Bill Viola.*
-
-Where someone was looking is a different question.
+*On screen, filmmaker Bill Viola appears in the owl’s eye.*

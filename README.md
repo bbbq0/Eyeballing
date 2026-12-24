@@ -1,14 +1,14 @@
 # Eyeballing
 
-Eyeballing turns a close-up video into synchronized, full-color views of the reflections in both eyes. It runs locally on a CPU using OpenCV, NumPy and PyAV. The output estimates the scene reflected by the cornea. It cannot tell where someone was looking or verify fine print.
+Eyeballing reconstructs synchronized, full-color reflections from both eyes in a video. A high-resolution selfie can work when the irises are sharp and large enough in the frame. It runs locally on a CPU using OpenCV, NumPy and PyAV. The output estimates the scene reflected by the cornea. It cannot tell where someone was looking or verify fine print.
 
 ## Narrated introduction · 2:25
 
-[![Four excerpts show the iris fit, the path of light, the change in perspective and the recovered markings on a camera lens.](docs/media/intro.webp)](https://github.com/bbbq0/Eyeballing/releases/tag/intro-v1)
+[![Four excerpts show the iris fit, the path of light, the change in perspective and a full iPhone portrait alongside the reflections in both eyes.](docs/media/intro.webp)](https://github.com/bbbq0/Eyeballing/releases/tag/intro-v2)
 
-[**Download 9:16 MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v1/Eyeballing-Vertical.mp4) · [**Download iPhone MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v1/Eyeballing-iPhone.mp4) · [Transcript](docs/intro/Transcript.md) · [English captions](docs/intro/Eyeballing.srt) · [Credits](docs/intro/Credits.md)
+[**Download 9:16 MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-Vertical.mp4) · [**Download iPhone MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-iPhone.mp4) · [Transcript](docs/intro/Transcript.md) · [English captions](docs/intro/Eyeballing.srt) · [Credits](docs/intro/Credits.md)
 
-Follow a reflection from the original eye crop through tracking, perspective correction and multi-frame reconstruction. The film examples start at **02:10**. The 9:16 edition has selectable captions. The iPhone edition keeps them on screen.
+[Watch the two iPhone examples](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/iPhone-examples.mp4) · **13.5 seconds**. The full camera frame appears on the left and the synchronized, filtered reflections appear on the right. In the full introduction, tracking starts at **00:41**, the hand and phone appear at **02:10**, and the film stills begin at **02:15**. The 9:16 edition has selectable captions. The iPhone edition keeps them on screen.
 
 ## Keeping a reflection at the edge
 
@@ -126,7 +126,7 @@ In a [six-clip test on public footage](docs/validation.md), automatic detection 
 
 Only process footage you have permission to analyze. The detection image includes the original frame, the video shows eye crops and the report contains filenames. Review outputs before sharing. The application does not upload footage.
 
-Small reflections, saturated highlights, glasses, motion blur and compression limit what survives. Fusion can reduce noise, but sharpening can also amplify artifacts. The animations use selected, processed excerpts from three contributor recordings and six public clips. The examples include original eye crops. Full source recordings, their original audio, face detection frames and local reports stay out of the repository.
+Small reflections, saturated highlights, glasses, motion blur and compression limit what survives. Fusion can reduce noise, but sharpening can also amplify artifacts. The animations use selected, processed excerpts from three contributor recordings and six public clips. The animations include original eye crops. The narrated introduction and its preview also show full selfie frames shared with permission. Full source recordings, their original audio, face detection frames and local reports stay out of the repository.
 
 ## Development
 
