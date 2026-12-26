@@ -3,13 +3,15 @@
     python -m eyepov INPUT.MOV -o OUTPUT.mp4 [options]
 """
 import argparse
-from fractions import Fraction
 import itertools
 import json
 import os
 import sys
 import time
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import nullcontext
+from fractions import Fraction
+from pathlib import Path
 
 import cv2
 import numpy as np
@@ -45,6 +47,10 @@ def parse(argv):
                    help="auto selects burst except for legacy deconvolution or --unsmoothed")
     p.add_argument("--calibration", choices=("auto", "off"), default="auto",
                    help="burst only: search for a reflected camera preview and validate a filter per eye")
+    p.add_argument("--gaze", action="store_true",
+                   help="experimental head-pose and eye-corner gaze estimate on both panels and in JSON")
+    p.add_argument("--gaze-model", metavar="TASK", help="local MediaPipe face_landmarker.task for --gaze")
+    p.add_argument("--gaze-calibration", metavar="JSON", help="local fitted gaze coefficients for --gaze")
     p.add_argument("--stereo-iris", action="store_true",
                    help="experimental two-eye parallax matching after --separate-iris (implied)")
     p.add_argument("--separate-iris", action="store_true",
@@ -101,6 +107,10 @@ def parse(argv):
     p.add_argument("--crf", type=int, default=16, help="H.264 quality (lower = better, default 16)")
     p.add_argument("--workers", type=int, default=0, help="parallel worker threads (default: CPU threads - 2)")
     a = p.parse_args(argv)
+    if not a.gaze and (a.gaze_model is not None or a.gaze_calibration is not None):
+        p.error("--gaze-model and --gaze-calibration require --gaze")
+    if a.gaze and (not np.isfinite(a.focal35) or a.focal35 <= 0):
+        p.error("--gaze requires a positive finite --focal35")
     if a.full_iris:
         if a.projection != "fisheye" or a.shape == "rect" or a.fov is not None or a.reach is not None:
             p.error("--full-iris sets the circular fisheye view. Omit --shape rect, --projection rectilinear, --fov and --reach")
@@ -258,20 +268,35 @@ def main(argv=None, *, stereo_observer=None):
     ds = min(1.0, 22.0 / np.mean([r for _, _, r in found]))
     n = 0
     previews = []
-    for i, rgb in stream:
-        if auto:
-            previews.append(thumbnail(rgb))
-        gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
-        small = cv2.GaussianBlur(cv2.resize(gray, None, fx=ds, fy=ds, interpolation=cv2.INTER_AREA), (0, 0), 1.0)
-        for tr in tracks:
-            tr.step(n, rgb, gray, small, ds)
-            if n < skipped:
-                tr.rows[-1][6] = 0.
-                tr.tmpls.clear()
-                tr.last_add = -999
-        n += 1
-        if n % 60 == 0:
-            log(f"track  {n} frames  ({time.perf_counter() - tic:.0f} s)")
+    detector = nullcontext()
+    if a.gaze:
+        from .autogaze import FaceDetector, analyze, load_weights, overlay
+        pose_dir = Path("results/gaze/pose")
+        a.gaze_model = a.gaze_model or str(pose_dir / "wide/face_landmarker.task")
+        a.gaze_calibration = a.gaze_calibration or str(pose_dir / "benchmark/calibration.json")
+        try:
+            weights = load_weights(a.gaze_calibration)
+            detector = FaceDetector(a.gaze_model)
+        except (ImportError, RuntimeError, OSError, ValueError) as exc:
+            sys.exit(f"--gaze setup failed. Check --gaze-model and --gaze-calibration. {exc}")
+        faces = []
+    with detector as face:
+        for i, rgb in stream:
+            if a.gaze:
+                faces.append(face.measure(cv2.flip(rgb, 1) if a.mirrored else rgb))
+            if auto:
+                previews.append(thumbnail(rgb))
+            gray = cv2.cvtColor(rgb, cv2.COLOR_RGB2GRAY)
+            small = cv2.GaussianBlur(cv2.resize(gray, None, fx=ds, fy=ds, interpolation=cv2.INTER_AREA), (0, 0), 1.0)
+            for tr in tracks:
+                tr.step(n, rgb, gray, small, ds)
+                if n < skipped:
+                    tr.rows[-1][6] = 0.
+                    tr.tmpls.clear()
+                    tr.last_add = -999
+            n += 1
+            if n % 60 == 0:
+                log(f"track  {n} frames  ({time.perf_counter() - tic:.0f} s)")
     del rgb, small, gray
     for tr in tracks:
         tr.finish()
@@ -318,6 +343,10 @@ def main(argv=None, *, stereo_observer=None):
     for eye, model in calibration.items():
         log(f"screen eye {eye}: {model['status']}")
     del previews
+    if a.gaze:
+        gaze = analyze(faces, [e.tr for e in enh], calibration, offsets, proj, (PW, PH), weights, start)
+        del faces
+        log(f"gaze   displayed estimates per eye {gaze['shown']} over {n} frames")
     layers = {}
     if a.separate_iris:
         from .separation import IrisLayers
@@ -431,9 +460,14 @@ def main(argv=None, *, stereo_observer=None):
             raw, alpha, core, th, note, closed, _ = pend[k][t]
             sm = smoothers[k].make(t) if smoothers[k] is not None else raw
             v = finish_view(graders[k].apply(sm, alpha, states[k]), closed)
+            if a.gaze:
+                record = gaze["frames"][t][enh[k].tr.name]
+                overlay(v, record)
             views.append(v); thumbs.append(th); notes.append(note); closes.append(close_crop(v, k))
             if wr_raw is not None:
                 raws.append(finish_view(graders[k].apply(raw, alpha, states[k]), closed))
+                if a.gaze:
+                    overlay(raws[-1], record)
         frame = lay(views, thumbs, notes, closes, t)
         rawf = lay(raws, thumbs, ["unsmoothed"] * 2, [close_crop(v, k) for k, v in enumerate(raws)], t) if raws else None
         return frame, rawf, views
@@ -501,8 +535,11 @@ def main(argv=None, *, stereo_observer=None):
         w.close()
     now = time.perf_counter()
     options = vars(a).copy()
-    for key in ("input", "output", "deconv_kernel"):
-        if options[key]:
+    if not a.gaze:
+        for key in ("gaze", "gaze_model", "gaze_calibration"):
+            options.pop(key)
+    for key in ("input", "output", "deconv_kernel", "gaze_model", "gaze_calibration"):
+        if options.get(key):
             options[key] = os.path.basename(options[key])
     report = dict(input=os.path.basename(a.input), engine=a.engine, scale=a.scale, workers=workers,
                   source_start=start, source_frames=n, source_fps=float(info["fps"]),
@@ -511,6 +548,8 @@ def main(argv=None, *, stereo_observer=None):
                   screen=calibration, options=options, panel_order=[tracks[k].name for k in order],
                   seconds=dict(track=tracked-tic, calibration=calibrated-tracked,
                                render=now-calibrated, total=now-tic))
+    if a.gaze:
+        report["gaze"] = gaze
     if outer_report is not None:
         report["outer_iris"] = dict(zip(("A", "B"), outer_report))
     if a.stereo_iris:

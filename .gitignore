@@ -4,6 +4,7 @@
 !/.gitattributes
 !/README.md
 !/Reflect.cmd
+!/ReflectGaze.cmd
 !/requirements.txt
 !/pyproject.toml
 !/LICENSE*
@@ -33,6 +34,7 @@
 !/tests/test_iris_color.py
 !/tests/test_stereo.py
 !/tests/test_gaze.py
+!/tests/test_autogaze.py
 !/tests/test_pose.py
 /examples/*
 !/examples/synthetic.py

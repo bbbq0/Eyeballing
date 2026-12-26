@@ -2,21 +2,37 @@
 
 Eyeballing reconstructs synchronized, full-color reflections from both eyes in a video. A high-resolution selfie can work when the irises are sharp and large enough in the frame. The reconstruction runs locally on a CPU using OpenCV, NumPy and PyAV.
 
-## Narrated introduction · 2:25
+## Narrated introduction · 3:03
 
-[![The video moves from an iris outline to the path of light, a gaze comparison in a selfie and a reflection in a wider portrait.](docs/media/intro.webp)](https://github.com/bbbq0/Eyeballing/releases/tag/intro-v3)
+[![The iris rim, light refracting through the cornea, an iris center measured between two eye corners, and estimated gaze in both reflections.](docs/media/intro.webp)](https://github.com/bbbq0/Eyeballing/releases/tag/intro-v4)
 
-[**Vertical MP4 · 9:16**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-Vertical.mp4) · [**Full-screen iPhone MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-iPhone.mp4) · [Transcript](docs/intro/Transcript.md) · [English captions](docs/intro/Eyeballing.srt) · [Credits](docs/intro/Credits.md)
+[**Vertical MP4 · 9:16**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v4/Eyeballing-Vertical.mp4) · [**Full-screen iPhone MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v4/Eyeballing-iPhone.mp4) · [**How gaze works · 36 seconds**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v4/How-gaze-works.mp4)
 
-At **00:41**, watch both iris centers move in the original recording. At **01:25**, see how a curved grid aligns 96 views of a small package. At **01:38**, compare two estimates of gaze. Wider portraits start at **01:51**. The vertical edition has selectable captions. The iPhone edition keeps them visible.
+The vertical edition has selectable English subtitles. The iPhone edition keeps captions visible. [Transcript](docs/intro/Transcript.md) · [English captions](docs/intro/Eyeballing.srt) · [Credits](docs/intro/Credits.md)
 
-## Where does the gaze estimate land?
+| Time | What to watch |
+| --- | --- |
+| 00:41 | The iris tracks keep the reflections steady as the head moves. |
+| 01:25 | A curved grid aligns 96 views of a small package. |
+| 01:51 | A cutaway shows why the pupil appears shifted and how the scene reflects off the cornea. |
+| 02:05 | The model combines iris position, eye corners and head orientation to estimate a direction for each eye. |
+| 02:27 | Wider portraits and two phone recordings show how much detail survives. |
 
-[![The same two reflections before and after adding head orientation and eye-corner measurements. Mint outlines the phone, amber outlines the package and white marks the estimated direction.](docs/media/gaze.jpg)](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4)
+## Optional gaze estimation
 
-[**Watch the half-speed comparison**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4) · [Narrated excerpt](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-and-reflection.mp4) · [Python example and accuracy tests](docs/gaze.md)
+[![A comparison of the reflected-lens and head-pose estimates. The phone outline is mint, the package is amber and the estimated direction is white.](docs/media/gaze.jpg)](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4)
 
-Both estimates favor the phone in this example. Pointing straight at the camera also favors the phone, so the recording cannot confirm what the person was looking at. The experimental Python helpers accept measured landmarks. The reconstruction command continues to produce reflection footage without gaze overlays.
+[Watch the half-speed comparison](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4) · [Set up gaze and read the results](docs/gaze.md#add-gaze-to-a-video)
+
+Add `--gaze` to draw a mint ring in each reconstructed view and save per-frame directions in JSON. This experimental option is off by default. It needs MediaPipe, a local Face Landmarker model and [your own calibration coefficients](docs/gaze.md#using-a-separate-calibration). The model files and research weights are separate from this repository.
+
+```sh
+python -m eyepov selfie.mov --gaze --gaze-model face_landmarker.task --gaze-calibration fit.json -o results/gaze.mp4
+```
+
+On Windows, you can also drop a recording onto [ReflectGaze.cmd](ReflectGaze.cmd) after [setup](docs/gaze.md#add-gaze-to-a-video). Use [Reflect.cmd](Reflect.cmd) for the original unmarked view.
+
+**What the rings mean.** Both markers appeared in 2,133 of 2,701 frames across eight phone recordings. The pipeline withholds estimates when tracking or geometry checks fail. A marker can jump if the reflected phone disappears. In the comparison above, both methods favor the phone, but the recordings have no measured fixation target. [Coverage and accuracy tests](docs/gaze.md#what-the-labeled-test-measured)
 
 ## Keeping a reflection at the edge
 

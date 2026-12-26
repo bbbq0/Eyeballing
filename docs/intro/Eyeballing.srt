@@ -170,41 +170,111 @@ This oval fits two possible gaze directions.
 The castle walls look straighter in view B.
 
 40
-00:01:52,608 --> 00:01:54,068
-Even in this wider portrait,
+00:01:51,778 --> 00:01:53,878
+The pupil is an opening in the iris,
 
 41
-00:01:54,088 --> 00:01:56,450
+00:01:53,898 --> 00:01:55,684
+just behind the clear cornea.
+
+42
+00:01:56,080 --> 00:01:58,140
+Light from the edge of that opening
+
+43
+00:01:58,160 --> 00:01:59,409
+bends as it leaves the eye.
+
+44
+00:01:59,806 --> 00:02:02,043
+From the side, the pupil appears shifted.
+
+45
+00:02:02,440 --> 00:02:04,596
+The reflection comes
+straight off the surface.
+
+46
+00:02:05,338 --> 00:02:08,326
+For each eye, we find the
+midpoint between its corners.
+
+47
+00:02:08,766 --> 00:02:10,986
+We measure the offset to the iris center
+
+48
+00:02:11,006 --> 00:02:12,628
+in units of iris radius.
+
+49
+00:02:13,068 --> 00:02:16,014
+We also measure how the
+head turns, nods and tilts.
+
+50
+00:02:16,824 --> 00:02:18,624
+A model trained on known targets
+
+51
+00:02:18,644 --> 00:02:20,304
+combines those measurements
+
+52
+00:02:20,324 --> 00:02:22,201
+to estimate where each eye points.
+
+53
+00:02:22,639 --> 00:02:25,008
+We map each direction onto the reflection.
+
+54
+00:02:25,445 --> 00:02:27,033
+The two marks can drift apart.
+
+55
+00:02:28,608 --> 00:02:30,068
+Even in this wider portrait,
+
+56
+00:02:30,088 --> 00:02:32,450
 both eyes show a
 silhouette under the trees.
 
-42
-00:01:59,085 --> 00:02:00,825
+57
+00:02:35,085 --> 00:02:36,825
 In this portrait, a bright circle
 
-43
-00:02:00,845 --> 00:02:03,481
+58
+00:02:36,845 --> 00:02:39,481
 and a vertical post appear beside a figure.
 
-44
-00:02:05,890 --> 00:02:08,750
+59
+00:02:41,890 --> 00:02:44,750
 Watch the bright rectangle
 move across the reflection.
 
-45
-00:02:11,099 --> 00:02:13,462
-Here, you can make out
-a hand beside the phone.
+60
+00:02:46,564 --> 00:02:48,134
+There’s a hand beside the phone.
 
-46
-00:02:16,182 --> 00:02:18,146
+61
+00:02:48,574 --> 00:02:50,374
+It could be holding a small box,
+
+62
+00:02:50,394 --> 00:02:52,202
+or even another cigarette pack.
+
+63
+00:02:54,182 --> 00:02:56,146
 There's another person in this photograph.
 
-47
-00:02:19,166 --> 00:02:20,246
+64
+00:02:57,166 --> 00:02:58,246
 Look in both eyes.
 
-48
-00:02:20,266 --> 00:02:23,348
+65
+00:02:58,266 --> 00:03:01,348
 The same figure in red
 stands against the blue sky.

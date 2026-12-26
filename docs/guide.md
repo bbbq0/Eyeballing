@@ -30,6 +30,8 @@ If you have a known straight edge, adjust `--offset-left` and `--offset-right` s
 |---|---|
 | `--range 144:216` | Process input frames 144 through 215, zero-based. The end is exclusive. |
 | `--calibration off` | Skip preview search and use the default filter throughout. |
+| [`--gaze`](gaze.md#add-gaze-to-a-video) | Optionally draw estimated gaze on each eye panel and record per-frame rays, positions and reasons for missing markers. Requires MediaPipe and local calibration. |
+| `--gaze-model TASK`, `--gaze-calibration JSON` | Set the Face Landmarker bundle and gaze regression weights. Both flags require `--gaze`. They are separate from preview sharpening. |
 | [`--separate-iris`](separation.md) | Estimate and subtract the iris background independently in each eye. Burst only, off by default. |
 | [`--stereo-iris`](stereo.md) | Include single-eye subtraction and locally match simultaneous reflections across both eyes. Burst only, off by default. |
 | `--engine classic` | Use the previous dense fusion, Richardson–Lucy, non-local means and two-speed display smoothing. |

@@ -1,6 +1,6 @@
 # Eyeballing · Narration
 
-[iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-iPhone.mp4) · [Vertical](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-Vertical.mp4) · [Credits](Credits.md)
+[iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v4/Eyeballing-iPhone.mp4) · [Vertical](https://github.com/bbbq0/Eyeballing/releases/download/intro-v4/Eyeballing-Vertical.mp4) · [Credits](Credits.md)
 
 ## 00:00   The studio umbrella
 
@@ -54,22 +54,34 @@ Head pose and eye corners give us a second estimate. Both favor the phone.
 
 This oval fits two possible gaze directions. The castle walls look straighter in view B.
 
-## 01:51.5   A silhouette under the trees
+## 01:51.5   How refraction shifts the pupil
+
+The pupil is an opening in the iris, just behind the clear cornea. Light from the edge of that opening bends as it leaves the eye. From the side, the pupil appears shifted. The reflection comes straight off the surface.
+
+## 02:05   Eye corners and head pose
+
+For each eye, we find the midpoint between its corners. We measure the offset to the iris center in units of iris radius. We also measure how the head turns, nods and tilts.
+
+## 02:16.5   Mapping the estimated gaze
+
+A model trained on known targets combines those measurements to estimate where each eye points. We map each direction onto the reflection. The two marks can drift apart.
+
+## 02:27.5   A silhouette under the trees
 
 Even in this wider portrait, both eyes show a silhouette under the trees.
 
-## 01:58   A light in the courtyard
+## 02:34   A light in the courtyard
 
 In this portrait, a bright circle and a vertical post appear beside a figure.
 
-## 02:05   A wider selfie
+## 02:41   A wider selfie
 
 Watch the bright rectangle move across the reflection.
 
-## 02:10   A hand beside the phone
+## 02:46   A hand beside the phone
 
-Here, you can make out a hand beside the phone.
+There’s a hand beside the phone. It could be holding a small box, or even another cigarette pack.
 
-## 02:15   A figure in red
+## 02:53   A figure in red
 
 There's another person in this photograph. Look in both eyes. The same figure in red stands against the blue sky.
