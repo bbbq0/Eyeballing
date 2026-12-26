@@ -1,14 +1,22 @@
 # Eyeballing
 
-Eyeballing reconstructs synchronized, full-color reflections from both eyes in a video. A high-resolution selfie can work when the irises are sharp and large enough in the frame. It runs locally on a CPU using OpenCV, NumPy and PyAV. The output estimates the scene reflected by the cornea. It cannot tell where someone was looking or verify fine print.
+Eyeballing reconstructs synchronized, full-color reflections from both eyes in a video. A high-resolution selfie can work when the irises are sharp and large enough in the frame. The reconstruction runs locally on a CPU using OpenCV, NumPy and PyAV.
 
 ## Narrated introduction · 2:25
 
-[![Four excerpts show the iris fit, the path of light, the change in perspective and a full iPhone portrait alongside the reflections in both eyes.](docs/media/intro.webp)](https://github.com/bbbq0/Eyeballing/releases/tag/intro-v2)
+[![The video moves from an iris outline to the path of light, a gaze comparison in a selfie and a reflection in a wider portrait.](docs/media/intro.webp)](https://github.com/bbbq0/Eyeballing/releases/tag/intro-v3)
 
-[**Download 9:16 MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-Vertical.mp4) · [**Download iPhone MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-iPhone.mp4) · [Transcript](docs/intro/Transcript.md) · [English captions](docs/intro/Eyeballing.srt) · [Credits](docs/intro/Credits.md)
+[**Vertical MP4 · 9:16**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-Vertical.mp4) · [**Full-screen iPhone MP4**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-iPhone.mp4) · [Transcript](docs/intro/Transcript.md) · [English captions](docs/intro/Eyeballing.srt) · [Credits](docs/intro/Credits.md)
 
-[Watch the two iPhone examples](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/iPhone-examples.mp4) · **13.5 seconds**. The full camera frame appears on the left and the synchronized, filtered reflections appear on the right. In the full introduction, tracking starts at **00:41**, the hand and phone appear at **02:10**, and the film stills begin at **02:15**. The 9:16 edition has selectable captions. The iPhone edition keeps them on screen.
+At **00:41**, watch both iris centers move in the original recording. At **01:25**, see how a curved grid aligns 96 views of a small package. At **01:38**, compare two estimates of gaze. Wider portraits start at **01:51**. The vertical edition has selectable captions. The iPhone edition keeps them visible.
+
+## Where does the gaze estimate land?
+
+[![The same two reflections before and after adding head orientation and eye-corner measurements. Mint outlines the phone, amber outlines the package and white marks the estimated direction.](docs/media/gaze.jpg)](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4)
+
+[**Watch the half-speed comparison**](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4) · [Narrated excerpt](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-and-reflection.mp4) · [Python example and accuracy tests](docs/gaze.md)
+
+Both estimates favor the phone in this example. Pointing straight at the camera also favors the phone, so the recording cannot confirm what the person was looking at. The experimental Python helpers accept measured landmarks. The reconstruction command continues to produce reflection footage without gaze overlays.
 
 ## Keeping a reflection at the edge
 

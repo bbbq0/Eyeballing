@@ -32,12 +32,15 @@
 !/tests/test_separation.py
 !/tests/test_iris_color.py
 !/tests/test_stereo.py
+!/tests/test_gaze.py
+!/tests/test_pose.py
 /examples/*
 !/examples/synthetic.py
 !/examples/outer_iris.py
 !/examples/iris_color.py
 /docs/*
 !/docs/guide.md
+!/docs/gaze.md
 !/docs/outer-iris.md
 !/docs/iris-color.md
 !/docs/validation.md
@@ -61,6 +64,7 @@
 !/docs/media/iris-portrait.jpg
 !/docs/media/iris-motion.jpg
 !/docs/media/intro.webp
+!/docs/media/gaze.jpg
 !/docs/intro/
 /docs/intro/*
 !/docs/intro/Transcript.md

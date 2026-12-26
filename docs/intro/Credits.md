@@ -1,53 +1,31 @@
-# Eyeballing · A view from the cornea
+# Eyeballing · From the iris to the reflected scene
 
-[Full-screen iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-iPhone.mp4) · [Vertical 9:16](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-Vertical.mp4) · [Transcript](Transcript.md) · [English captions](Eyeballing.srt)
+[Full-screen iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-iPhone.mp4) · [Vertical 9:16](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-Vertical.mp4) · [Transcript](Transcript.md) · [English captions](Eyeballing.srt) · [Gaze comparison](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-comparison.mp4)
 
-Both 2:25 editions use the same narration and timing. The iPhone edition displays English captions throughout. The 9:16 edition has a selectable English subtitle track. Keep the credits with the videos.
+The two 2:25 editions have identical narration and timing. The iPhone edition displays English captions. The 9:16 edition has selectable subtitles. The [31-second excerpt](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Gaze-and-reflection.mp4) covers 01:20.5–01:51.5. The separate comparison plays the full contributor recording at half speed, without camera audio. Keep these credits with the videos.
 
-The README preview pairs three excerpts from the explanation with an iPhone recording. It uses the studio portrait, ray diagram and Casa Loma photograph credited below. The image licenses also apply to their adaptations in the preview.
+## Photographs and recordings
 
-## Images and footage
+The indicated image licenses also cover the corresponding adaptations. The production uses crops, resizing, exposure and color correction, mirror reversal, rectilinear projection, overlays and animated transitions. The silent README preview uses the studio eye, optics illustration, contributor recording and final wider portrait.
 
-* **00:00 and 00:12** — [Self portrait in eye](https://commons.wikimedia.org/wiki/File:Self_portrait_in_eye.jpg) by Unununium272, with earlier edge cleanup by Jaybear. The studio umbrella sequence crops, reverses and reprojects the photograph, lifts shadows and adds tracking marks and labels. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/).
-* **00:07 and 01:42** — [High-Resolution Iris Picture](https://commons.wikimedia.org/wiki/File:High-Resolution_Iris_Picture.jpg) by jakemaheu. The title uses a darkened crop. The lens demonstration reprojects the photograph, reduces iris color, enhances local contrast and straightens a manually selected arc. The numerals in the crop come from the photograph. The large type below it gives a human reading of the lens marking. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
-* **00:31** — [Through your eyes](https://commons.wikimedia.org/wiki/File:Castle_using_eye_for_wide_angle_lens.jpg) by D L (Diego Lapetina). The Casa Loma sequence shows a crop, mirror reversal, contrast adjustment and rectilinear projection with a moving grid. [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/).
-* **00:41–00:49.5** — A 4K selfie plays at quarter speed. The complete original frame is on the left. Two filtered reflections appear on the right. The plot follows vertical movement of the subject’s left iris, measured in source pixels.
-* **00:49.5–01:14.5 and 01:20.41–01:42.5** — A second contributor recording shows how optical flow, color correction and two viewpoints affect the image. The phone comparison and the super-resolution experiment use this recording.
-* **01:14** — [Close-up video of a human brown eye flickering](https://www.pexels.com/video/close-up-video-of-a-human-brown-eye-flickering-32198166/) by Emirhan Emiroğlu, [Pexels](https://www.pexels.com/license/). A slowed, reprojected crop compares the reflection before and after temporal iris background subtraction.
+* **00:00 and 00:12.5** — [Self portrait in eye](https://commons.wikimedia.org/wiki/File:Self_portrait_in_eye.jpg) by Unununium272 with earlier edge cleanup by Jaybear. [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The inner ellipse follows the transition from the pupil to the iris. The dashed section crosses a bright studio umbrella that obscures the boundary.
+* **00:07.5** — The title uses a darkened crop from [High-Resolution Iris Picture](https://commons.wikimedia.org/wiki/File:High-Resolution_Iris_Picture.jpg) by jakemaheu. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* **00:31 and 01:45.5** — [Through your eyes](https://commons.wikimedia.org/wiki/File:Castle_using_eye_for_wide_angle_lens.jpg) by D L (Diego Lapetina). [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The first animation shows the mirror reversal and projection. The second compares mirror orientations using the same eight building edges.
+* **00:41–01:14.5, 01:20.42–01:45.5 and 02:05–02:15** — Contributor iPhone recordings. Full frames accompany synchronized eye crops or filtered views. The tracking plot includes motion of the head and camera. The standalone comparison and README still come from the same contributor.
+* **01:14.5** — [Close-up video of a human brown eye flickering](https://www.pexels.com/video/close-up-video-of-a-human-brown-eye-flickering-32198166/) by Emirhan Emiroğlu. [Pexels license](https://www.pexels.com/license/). The projection compares the reflection before and after subtracting a temporal estimate of the iris pattern.
+* **01:34.5** — The [reference package photograph](https://oag.ca.gov/system/files/tobacco-directory-photos/Camel%2099%20Filter_1.jpg) comes from the California Department of Justice tobacco directory. It was reduced to grayscale, resampled and blurred separately for comparison. It contributed no pixels to the reconstruction.
+* **01:51.5** — [People of Yeniköy, Saimbeyli 04](https://commons.wikimedia.org/wiki/File:People_of_Yenik%C3%B6y,_Saimbeyli_04.jpg) by Zeynel Cebeci. [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+* **01:58** — [Elderly Gambian woman face portrait](https://commons.wikimedia.org/wiki/File:Elderly_Gambian_woman_face_portrait.jpg) by Ferdinand Reus. [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). The figure and post are interpretations of reflected shapes.
+* **02:15** — [Child looking at camera](https://commons.wikimedia.org/wiki/File:Child_looking_at_camera_%28Unsplash%29.jpg) by Jeffrey Eisen. [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). A figure in red appears in both reflected views.
 
-## Outdoor photographs
+## Production and measurements
 
-Each example pairs an original eye crop with its own unmirrored, reprojected reflection. Direction, rotation and field of view were selected by hand. The edit adds animated focus marks, zooms, text and a brightness adjustment. Each photograph and its adaptation retain the indicated license.
+The original instrumental recording, ray diagram, sampling grid and tracking graphics were made for this introduction. English narration was synthesized locally using Kokoro v1.0 with the `af_heart` voice and kokoro-onnx.
 
-* **01:52.5** — [World through her eye](https://commons.wikimedia.org/wiki/File:World_through_her_eye_-_Flickr_-_shioshvili.jpg) by Vladimer Shioshvili, [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/). A skyline beneath the clouds, 109°.
-* **01:57** — [Humayun’s Tomb Delhi](https://commons.wikimedia.org/wiki/File:Humayun%27s_Tomb_Delhi.jpg) by Ravimittalid, [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The dome and arches in Delhi, 99°.
-* **02:01.25** — [Darmstadt Russian Chapel](https://commons.wikimedia.org/wiki/File:Darmstadt_Russian_Chapel.jpg) by Khzimmer, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The spire just below the lashes, 106°.
-* **02:05.25** — [Lens In The Eye](https://commons.wikimedia.org/wiki/File:Lens_In_The_Eye_%2823960325%29.jpeg) by Christopher Radlinger, [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). A photographer in the park, 129°.
+The full-frame recording at 01:20 supplies an approximate lens location from the reflected preview. The two directions shown from above can miss vertically. The first estimate uses a spherical eye model and an assumed optical-to-visual axis offset. The second uses head orientation, eye corners and iris position. The same corneal geometry places both markers on the reflection. The exact fixation is unknown. [Gaze methods and checks](https://github.com/bbbq0/Eyeballing/blob/intro-v3/docs/gaze.md).
 
-## The hand and phone
+The curved grid follows the package edges across 96 eye crops at 88 distinct times. Using the [phone width of 77.8 mm](https://support.apple.com/en-ie/111830) for scale assumes comparable distance and tilt. The illustrated frame gives about 57 × 96 mm. The median dimensions over three frames are 57 × 98 mm. Other packages can have similar proportions and shading. The image cannot confirm lettering, contents or brand.
 
-**02:10–02:15** — The full portrait and the filtered views from both eyes play at quarter speed. The enlarged view below shows the hand near the phone. [Watch the two earlier iPhone examples together](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/iPhone-examples.mp4).
+The side view gives two possible directions from a single fitted iris. Seven of the eight traced building edges fit the second orientation better. That test compares the geometry of the reflected scene. It cannot establish the subject's actual point of attention. See [Nishino and Nayar on corneal imaging](https://cave.cs.columbia.edu/Statics/publications/pdfs/Nishino_IJCV06.pdf#page=6).
 
-All three iPhone recordings appear with the contributor’s permission. The original sound is omitted. The comparison uses the same exposure index on the left and right. The filter combines neighboring samples around that exposure. The mint brackets follow the selected eyes. Left and right refer to the person in the frame. Each full portrait keeps its original framing and orientation.
-
-## Film examples
-
-The top panel shows the complete source still. The lower panel reverses the reflection, applies a spherical mirror model and adjusts contrast. A gradual zoom shows the detail more closely.
-
-* **02:15** — *The Ring* (2002). [Still published by Martin Cid Magazine](https://images.martincid.com/2021/07/MV5BZTgyZmM2MzEtMTQ2Zi00ZjMwLTgxNTQtMzU4YTQ2YzM2YzI1XkEyXkFqcGdeQXVyOTc5MDI5NjE%40._V1_.jpg). The two patches of light stand out. A camera body cannot be confirmed.
-* **02:18** — *The Fellowship of the Ring* (2001). [Galadriel still from SensaCine](https://www.sensacine.com/noticias/cine/noticia-1000051623/). [Cinematographer Andrew Lesnie describes the small lights](https://theasc.com/article/lord-of-the-rings-fellowship-of-the-ring/) used to give her eyes the appearance of starlight.
-* **02:21.5** — Bill Viola, *I Do Not Know What It Is I Am Like* (1986). [Owl still, figure 6 in Religions](https://www.mdpi.com/2077-1444/14/8/994). The [Barnes Foundation](https://www.barnesfoundation.org/press/press-releases/bill-viola) identifies the figure as Viola. The projection is approximate because the geometry of the owl’s eye was not calibrated.
-
-The final examples use the existing instrumental recording. The three film stills are included for commentary. They retain their original rights and fall outside the photo licenses above.
-
-## Production and interpretation
-
-The ray diagram, sampling grid, tracking graphics and instrumental score were created for this introduction. The English narration was synthesized locally using Kokoro v1.0 with voice `af_heart` and kokoro-onnx.
-
-The optics diagram illustrates a spherical mirror approximation. The reconstructed perspective estimates the scene visible from the cornea. It cannot establish the viewer's point of attention. The phone comparison reports luminance correlation with the reflected preview, which rose from 0.568 to 0.580 on the comparison frames.
-
-The super-resolution sequence is a separate experiment using 96 selected crops from both eyes at 88 distinct times. The pack was typically about 15 pixels wide. Independent groups of views show a similar dark band. They do not establish readable lettering or a brand.
-
-## Pupil outline at 00:19
-
-The orange ellipse follows 284 radial samples of the dark-to-brown transition in the studio photograph. The white umbrella hides part of the boundary. Dashes indicate the estimated arc. The mint cross marks the estimated iris center and the outer boundary uses the visible right arc. The narrow projection uses the radius of a circle with the same area as the pupil ellipse. The wider projection uses the fitted outer iris.
+Head orientation and corner positions were measured with MediaPipe Face Landmarker. The separate research model uses the [Columbia Gaze Data Set](https://www.cs.columbia.edu/CAVE/databases/columbia_gaze/). Brian A. Smith, Qi Yin, Steven K. Feiner and Shree K. Nayar, [Gaze Locking: Passive Eye Contact Detection for Human–Object Interaction](https://cave.cs.columbia.edu/old/publications/pdfs/Smith_UIST13.pdf), UIST 2013, pp. 271–280. The dataset is for non-commercial use. No Columbia images or fitted weights are included in this release.

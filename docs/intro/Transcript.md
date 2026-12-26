@@ -1,8 +1,6 @@
 # Eyeballing · Narration
 
-[iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-iPhone.mp4) · [Vertical](https://github.com/bbbq0/Eyeballing/releases/download/intro-v2/Eyeballing-Vertical.mp4) · [Credits](Credits.md)
-
-The headings give each chapter’s start time. Italics describe the closing shots after the narration ends.
+[iPhone](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-iPhone.mp4) · [Vertical](https://github.com/bbbq0/Eyeballing/releases/download/intro-v3/Eyeballing-Vertical.mp4) · [Credits](Credits.md)
 
 ## 00:00   The studio umbrella
 
@@ -24,7 +22,7 @@ The cornea acts like a curved mirror. Light bounces off its surface into the cam
 
 We undo the mirror reversal and project those rays onto a flat image. Watch the towers switch sides. Now we're looking out from the surface of the eye.
 
-## 00:41   Stabilizing the eye
+## 00:41   Tracking the iris centers
 
 Even a tiny head movement shifts the whole image. Tracking the iris center and radius keeps the eye steady in the frame.
 
@@ -36,50 +34,42 @@ The reflection itself can still move. Optical flow lines up nearby frames before
 
 Next, we reduce the brown color cast and lift local contrast. Gradual adjustments keep the brightness from flickering. When a phone screen is visible, we can test sharpening against its reflected preview.
 
-## 01:14.5   Iris removal and parallax
+## 01:14.5   Reducing iris texture
 
-As reflections move, the pattern underneath helps us estimate and subtract the iris. The other eye gives us a different iris, and another angle on the same scene.
+As reflections move, the pattern underneath helps us estimate and subtract the iris.
 
-## 01:26   Super-resolution experiment
+## 01:20.42   Estimated lines of sight
 
-In a super resolution experiment, we aligned ninety-six views of this pack from both eyes. Tiny shifts give us samples between pixels.
+The reflected phone helps us estimate each eye's line of sight.
 
-## 01:35.5   Checking repeated detail
+## 01:25.5   Does it resemble a cigarette pack?
 
-The dark band repeats, but the lettering doesn't. The pack was only about fifteen pixels wide.
+We fit the curved edges before combining ninety-six views. Using the phone for scale, the box looks about six centimeters wide and ten tall. Its size and blurred appearance resemble a cigarette pack.
 
-## 01:42.5   Reading the lens rim
+## 01:38.5   Phone or pack?
 
-A sharper photo gives us more to work with. Straighten the rim of this reflected camera lens, and you can actually read the numbers.
+Head pose and eye corners give us a second estimate. Both favor the phone.
 
-## 01:52.5   A distant skyline
+## 01:45.5   Gaze in a side view
 
-Sometimes, there's a whole skyline beneath the lashes.
+This oval fits two possible gaze directions. The castle walls look straighter in view B.
 
-## 01:57   Humayun’s Tomb in Delhi
+## 01:51.5   A silhouette under the trees
 
-In Delhi, you can see a row of arches beneath the dome.
+Even in this wider portrait, both eyes show a silhouette under the trees.
 
-## 02:01.25   The Russian Chapel in Darmstadt
+## 01:58   A light in the courtyard
 
-Here, a chapel spire almost touches an eyelash.
+In this portrait, a bright circle and a vertical post appear beside a figure.
 
-## 02:05.25   The photographer in the park
+## 02:05   A wider selfie
 
-And in the park, we're looking right back at the photographer.
+Watch the bright rectangle move across the reflection.
 
 ## 02:10   A hand beside the phone
 
-*On screen, the full selfie and both reconstructions show the same moment. A hand appears beside the phone.*
+Here, you can make out a hand beside the phone.
 
-## 02:15   The Ring
+## 02:15   A figure in red
 
-*On screen, two bright patches flank the pupil. No camera is clearly visible.*
-
-## 02:18   The Fellowship of the Ring
-
-*On screen, a cluster of tiny bulbs gives Galadriel her starlight.*
-
-## 02:21.5   The filmmaker in the eye
-
-*On screen, filmmaker Bill Viola appears in the owl’s eye.*
+There's another person in this photograph. Look in both eyes. The same figure in red stands against the blue sky.
